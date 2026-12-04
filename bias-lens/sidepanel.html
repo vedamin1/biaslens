@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bias Lens</title>
+<link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icons/icon32.png" alt="" width="20" height="20" />
+      <span class="brand-name">Bias Lens</span>
+    </div>
+    <div class="top-actions">
+      <a class="icon-btn" href="test.html" target="_blank" title="Test set" aria-label="Open the test set">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19l-5-10V3"/><path d="M7.5 14h9"/></svg>
+      </a>
+      <button id="settings-btn" class="icon-btn" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section id="page-card" class="page-card">
+    <p id="page-site" class="page-site"></p>
+    <p id="page-title" class="page-title"></p>
+    <p id="page-meta" class="page-meta"></p>
+  </section>
+
+  <main>
+    <section id="view-idle" class="view">
+      <p class="lede">See which way this article leans, and why: the wording, who gets quoted, and what's left out.</p>
+      <button id="analyze-btn" class="btn primary">Check this article</button>
+      <button id="analyze-sel-btn" class="btn ghost">Check selected text only</button>
+      <p class="hint">To check one passage, highlight it on the page first. You can also right-click selected text.</p>
+      <p id="blind-note" class="hint blind-note"></p>
+      <p id="no-key" class="notice hidden">Add your Anthropic API key in <a href="#" data-open-settings>Settings</a> to start.</p>
+    </section>
+
+    <section id="view-loading" class="view hidden" aria-live="polite">
+      <ol class="steps" id="steps">
+        <li data-step="read">Reading the article</li>
+        <li data-step="look">Checking wording, sources and framing</li>
+        <li data-step="weigh">Weighing the evidence</li>
+        <li data-step="second" class="hidden">Running a second check</li>
+      </ol>
+      <p id="loading-time" class="hint"></p>
+    </section>
+
+    <section id="view-unreadable" class="view hidden" role="alert">
+      <h2 class="view-title">This page couldn't be read</h2>
+      <p id="unreadable-msg"></p>
+      <ul class="bullets">
+        <li>If a cookie or privacy box is showing, close it or accept it, then check again.</li>
+        <li>If the article is behind a paywall, sign in first.</li>
+        <li>Or highlight the article text yourself and use “Check selected text only.”</li>
+      </ul>
+      <div class="row">
+        <button id="unreadable-retry" class="btn ghost">Check again</button>
+        <button id="unreadable-sel" class="btn ghost">Check selected text</button>
+      </div>
+    </section>
+
+    <section id="view-error" class="view hidden" role="alert">
+      <p id="error-msg" class="error"></p>
+      <button id="retry-btn" class="btn ghost">Try again</button>
+    </section>
+
+    <section id="view-result" class="view hidden">
+      <div id="result"></div>
+    </section>
+  </main>
+
+  <div id="actionbar" class="actionbar hidden">
+    <label class="switch" title="Show flagged wording on the page">
+      <input type="checkbox" id="hl-toggle" />
+      <span class="switch-track" aria-hidden="true"></span>
+      <span>Highlight</span>
+    </label>
+    <div class="actionbar-btns">
+      <button id="copy-btn" class="btn small ghost" title="Copy the full report as text">Copy</button>
+      <button id="again-btn" class="btn small ghost">Check again</button>
+      <button id="feedback-btn" class="btn small ghost">Is this right?</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="outlets.js"></script>
+  <script src="mbfc.js"></script>
+  <script src="api.js"></script>
+  <script src="engine.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

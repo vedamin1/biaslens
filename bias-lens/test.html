@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bias Lens Test Set</title>
+<link rel="stylesheet" href="sidepanel.css" />
+<style>
+  body { padding-bottom: 40px; }
+  .page { max-width: 980px; margin: 0 auto; padding: 8px 20px; }
+  h1 { font-family: var(--serif); font-size: 28px; margin: 18px 0 4px; }
+  h2.sec { font-family: var(--serif); font-size: 19px; margin: 28px 0 10px; }
+  .intro { max-width: 68ch; color: var(--ink-2); }
+  .scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 18px 0; }
+  .score { padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); }
+  .score strong { display: block; font-family: var(--serif); font-size: 30px; line-height: 1.05; }
+  .score span { font-size: 13px; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); }
+  .controls label { display: grid; gap: 4px; font-size: 13px; font-weight: 600; }
+  .controls select { padding: 8px; border-radius: var(--r-sm); border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font: inherit; }
+  .controls .btn { width: auto; margin: 0; padding: 9px 16px; }
+  .controls .grow { flex: 1; min-width: 200px; font-size: 13px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; font-size: 13.5px; }
+  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12.5px; color: var(--muted); font-weight: 650; background: var(--sunk); }
+  tr:last-child td { border-bottom: 0; }
+  td.t { max-width: 380px; }
+  td.t .site { display: block; color: var(--muted); font-size: 12px; }
+  .res { font-weight: 700; white-space: nowrap; }
+  .res.hit { color: var(--ok); }
+  .res.near { color: var(--warn); }
+  .res.miss { color: var(--danger); }
+  .res.wait { color: var(--muted); font-weight: 500; }
+  .why { color: var(--ink-2); font-size: 12.5px; margin-top: 4px; }
+  .matrix { border-collapse: collapse; width: auto; }
+  .matrix th, .matrix td { text-align: center; min-width: 84px; }
+  .matrix td.diag { background: var(--left-soft); font-weight: 700; }
+  .two { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 720px) { .two { grid-template-columns: 1fr; } td.t { max-width: none; } }
+  .tag { display: inline-block; padding: 0 6px; border-radius: 4px; background: var(--sunk); font-size: 11.5px; color: var(--muted); margin-left: 4px; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <h1>Test set</h1>
+    <p class="intro">Run Bias Lens on articles where the right answer is already known, and see how often it gets the lean right. Tests always run in blind mode, so the outlet's name can't give the answer away.</p>
+    <p class="intro hint">The starter set is 30 articles (10 Left, 10 Center, 10 Right) labeled by AllSides, from the research dataset of Baly et al. (2020). The researchers kept these outlets out of their training data, which makes them a fair test. They are from 2013 to 2020. Articles you save with “Is this right?” are added under My articles, with your own label.</p>
+
+    <div class="scores" id="scores"></div>
+
+    <div class="controls">
+      <label>Articles
+        <select id="which">
+          <option value="starter">Starter set</option>
+          <option value="mine">My articles</option>
+          <option value="all">Everything</option>
+        </select>
+      </label>
+      <label>Model
+        <select id="model"></select>
+      </label>
+      <label>Run
+        <select id="scope">
+          <option value="new">Only articles without a result</option>
+          <option value="all">All of them again</option>
+        </select>
+      </label>
+      <button id="run-btn" class="btn primary">Run test</button>
+      <button id="stop-btn" class="btn ghost hidden">Stop</button>
+      <p class="grow" id="run-note"></p>
+    </div>
+
+    <h2 class="sec">Results</h2>
+    <table>
+      <thead><tr><th>Article</th><th>Answer</th><th>Bias Lens</th><th>Confidence</th><th>Result</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="row" style="margin-top:10px">
+      <button id="export-btn" class="btn small ghost">Export results (CSV)</button>
+      <button id="clear-results-btn" class="btn small ghost">Clear results</button>
+    </div>
+
+    <h2 class="sec">Where it goes wrong</h2>
+    <div class="two">
+      <table class="matrix" id="matrix"></table>
+      <div id="matrix-notes"></div>
+    </div>
+
+    <h2 class="sec">Your “Is this right?” answers</h2>
+    <table>
+      <thead><tr><th>Article</th><th>Bias Lens said</th><th>You said</th><th>Note</th></tr></thead>
+      <tbody id="fb-rows"></tbody>
+    </table>
+    <div class="row" style="margin-top:10px">
+      <button id="export-fb-btn" class="btn small ghost">Export answers (CSV)</button>
+      <button id="clear-mine-btn" class="btn small ghost">Remove my articles from the test set</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="outlets.js"></script>
+  <script src="mbfc.js"></script>
+  <script src="api.js"></script>
+  <script src="engine.js"></script>
+  <script src="data/starter-set.js"></script>
+  <script src="test.js"></script>
+</body>
+</html>

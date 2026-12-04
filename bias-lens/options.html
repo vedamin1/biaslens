@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bias Lens Settings</title>
+<link rel="stylesheet" href="sidepanel.css" />
+<style>
+  body { padding-bottom: 40px; }
+  .page { max-width: 600px; margin: 0 auto; padding: 8px 20px; }
+  h1 { font-family: var(--serif); font-size: 26px; margin: 18px 0 4px; }
+  .group { margin: 22px 0; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-md); }
+  .group > h2 { font-family: var(--serif); font-size: 17px; margin-bottom: 10px; }
+  .field { margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+  label.lbl { display: block; font-weight: 650; margin-bottom: 6px; }
+  .key-row { display: flex; gap: 6px; }
+  input[type="password"], input[type="text"], select {
+    flex: 1;
+    width: 100%;
+    padding: 9px 10px;
+    background: var(--card);
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-sm);
+    color: var(--ink);
+    font: inherit;
+  }
+  .check { font-size: 14.5px; }
+  .check small { display: block; color: var(--muted); font-size: 12.5px; }
+  .status { min-height: 20px; margin: 8px 0 0; font-size: 13px; font-weight: 600; }
+  .status.ok { color: var(--ok); }
+  .status.bad { color: var(--danger); }
+  .row .btn { flex: none; width: auto; padding: 9px 16px; margin: 0; }
+</style>
+</head>
+<body>
+  <div class="page">
+    <h1>Bias Lens settings</h1>
+    <p class="muted">Bias Lens 3.0</p>
+
+    <div class="group">
+      <h2>Your key</h2>
+      <div class="field">
+        <label class="lbl" for="api-key">Anthropic API key</label>
+        <div class="key-row">
+          <input type="password" id="api-key" placeholder="sk-ant-..." autocomplete="off" spellcheck="false" />
+          <button id="toggle-key" class="btn small ghost" type="button">Show</button>
+        </div>
+        <p class="hint">Create one at <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>. It stays in this browser and is only sent to Anthropic when you check an article.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="model">Model</label>
+        <select id="model"></select>
+        <p class="hint" id="cost-hint"></p>
+      </div>
+    </div>
+
+    <div class="group">
+      <h2>How articles are checked</h2>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="blind-mode" /><span>Blind mode (recommended)<small>Hides the outlet's name during the check, so the article is judged only on its own words. AllSides and Media Bias/Fact Check ratings still show afterward for comparison.</small></span></label>
+      </div>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="double-check" /><span>Double-check each article<small>Runs a second, separate check and lowers confidence if the two disagree. Costs twice as much.</small></span></label>
+      </div>
+      <div class="field">
+        <label class="check"><input type="checkbox" id="auto-highlight" /><span>Highlight flagged wording on the page after each check</span></label>
+      </div>
+    </div>
+
+    <div class="group">
+      <h2>Fact-check lookup (optional)</h2>
+      <div class="field">
+        <label class="lbl" for="fc-key">Google Fact Check Tools API key</label>
+        <input type="password" id="fc-key" placeholder="Leave empty to turn this off" autocomplete="off" spellcheck="false" />
+        <p class="hint">When set, each “claim to double-check” is searched in Google's fact-check database (PolitiFact, FactCheck.org and others). Get a key in the <a href="https://console.cloud.google.com/apis/library/factchecktools.googleapis.com" target="_blank" rel="noopener">Google Cloud console</a> by turning on the Fact Check Tools API and creating an API key.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <button id="save-btn" class="btn primary" type="button">Save</button>
+      <button id="test-btn" class="btn ghost" type="button">Test key</button>
+    </div>
+    <p id="status" class="status" role="status"></p>
+
+    <div class="group">
+      <h2>Your data</h2>
+      <p class="hint" style="margin-top:0">Bias Lens keeps your last 40 checks so reopening an article is instant. Your “Is this right?” answers and test set live on the test set page.</p>
+      <div class="row">
+        <a class="btn ghost" href="test.html" style="text-decoration:none">Open the test set</a>
+        <button id="clear-btn" class="btn ghost" type="button">Clear saved checks</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
